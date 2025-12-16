@@ -1,11 +1,10 @@
-// import React from 'react';
-// import { ThemeProvider, createTheme } from "@mui/material/styles";
-// import CssBaseline from "@mui/material/CssBaseline";
-// import Box from "@mui/material/Box";
-// import { Routes, Route, Router } from "react-router-dom"; // Removing BrowserRouter here
-// import Dashboard from "./components/Dashboard";
-// import ChatWithMe from "./components/ChatWithMe";
-// import { MessageProvider } from "./context/MessageContext";
+// import { ThemeProvider, createTheme } from "@mui/material/styles"
+// import CssBaseline from "@mui/material/CssBaseline"
+// import Box from "@mui/material/Box"
+// import { BrowserRouter, Routes, Route } from "react-router-dom"
+// import Dashboard from "./components/Dashboard"
+// import ChatWithMe from "./components/ChatWithMe"
+// import { MessageProvider } from "./context/MessageContext"
 
 // // Create custom Material-UI theme matching the design
 // const THEME = createTheme({
@@ -47,25 +46,29 @@
 //   shape: {
 //     borderRadius: 12,
 //   },
-// });
+// })
+
+// const BASE_PATH = process.env.PUBLIC_URL || ""
 
 // function App() {
 //   return (
-//     <MessageProvider>
-//       <ThemeProvider theme={THEME}>
-//         <CssBaseline />
-//         <Box sx={{ display: "flex", minHeight: "100vh" }}>
-//           <Routes>
-//             <Route path="/" element={<Dashboard />} />
-//             <Route path="/chat" element={<ChatWithMe />} />
-//           </Routes>
-//         </Box>
-//       </ThemeProvider>
-//     </MessageProvider>
-//   );
+//     <BrowserRouter basename={BASE_PATH}>
+//       <MessageProvider>
+//         <ThemeProvider theme={THEME}>
+//           <CssBaseline />
+//           <Box sx={{ display: "flex", minHeight: "100vh" }}>
+//             <Routes>
+//               <Route path="/" element={<Dashboard />} />
+//               <Route path="/chat" element={<ChatWithMe />} />
+//             </Routes>
+//           </Box>
+//         </ThemeProvider>
+//       </MessageProvider>
+//     </BrowserRouter>
+//   )
 // }
 
-// export default App;
+// export default App
 import { ThemeProvider, createTheme } from "@mui/material/styles"
 import CssBaseline from "@mui/material/CssBaseline"
 import Box from "@mui/material/Box"
@@ -73,6 +76,8 @@ import { BrowserRouter, Routes, Route } from "react-router-dom"
 import Dashboard from "./components/Dashboard"
 import ChatWithMe from "./components/ChatWithMe"
 import { MessageProvider } from "./context/MessageContext"
+import Login from "./components/Login"
+import PrivateRoute from "./components/PrivateRoute"
 
 // Create custom Material-UI theme matching the design
 const THEME = createTheme({
@@ -118,18 +123,40 @@ const THEME = createTheme({
 
 const BASE_PATH = process.env.PUBLIC_URL || ""
 
+console.log("[v0] PUBLIC_URL:", process.env.PUBLIC_URL)
+console.log("[v0] BASE_PATH:", BASE_PATH)
+console.log("[v0] Current Location:", window.location.pathname)
+
 function App() {
   return (
     <BrowserRouter basename={BASE_PATH}>
       <MessageProvider>
         <ThemeProvider theme={THEME}>
           <CssBaseline />
-          <Box sx={{ display: "flex", minHeight: "100vh" }}>
-            <Routes>
-              <Route path="/" element={<Dashboard />} />
-              <Route path="/chat" element={<ChatWithMe />} />
-            </Routes>
-          </Box>
+          <Routes>
+            <Route path="/login" element={<Login />} />
+
+            <Route
+              path="/"
+              element={
+                <PrivateRoute>
+                  <Box sx={{ display: "flex", minHeight: "100vh" }}>
+                    <Dashboard />
+                  </Box>
+                </PrivateRoute>
+              }
+            />
+            <Route
+              path="/chat"
+              element={
+                <PrivateRoute>
+                  <Box sx={{ display: "flex", minHeight: "100vh" }}>
+                    <ChatWithMe />
+                  </Box>
+                </PrivateRoute>
+              }
+            />
+          </Routes>
         </ThemeProvider>
       </MessageProvider>
     </BrowserRouter>
