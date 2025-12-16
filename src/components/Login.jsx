@@ -174,7 +174,7 @@ function Login() {
             <TextField
               fullWidth
               type="email"
-              placeholder="mpsuperadmin@gmail.com"
+              placeholder="Email Address"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               required
@@ -199,7 +199,7 @@ function Login() {
             <TextField
               fullWidth
               type={showPassword ? "text" : "password"}
-              placeholder="••••••"
+              placeholder="Password"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               required
