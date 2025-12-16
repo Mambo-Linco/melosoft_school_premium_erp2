@@ -10,6 +10,9 @@
 // import ClassPerformanceChart from "./ClassPerformanceChart"
 // import LearnerSuccessAnalytics from "./LearnerSuccessAnalytics"
 // import FinancialAnalytics from "./FinancialAnalytics"
+// import DailyFeesChart from "./DailyFeesChart"
+// import SessionFeesChart from "./SessionFeesChart"
+// import WeeklyCalendar from "./WeeklyCalendar"
 
 // // Sidebar width constant
 // const DRAWER_WIDTH = 250
@@ -69,6 +72,18 @@
 //           <LearnerSuccessAnalytics />
 
 //           <FinancialAnalytics />
+
+//           <Box sx={{ mb: 3 }}>
+//             <DailyFeesChart />
+//           </Box>
+
+//           <Box sx={{ mb: 3 }}>
+//             <SessionFeesChart />
+//           </Box>
+
+//           <Box sx={{ mb: 3 }}>
+//             <WeeklyCalendar />
+//           </Box>
 //         </Box>
 //       </Box>
 //     </Box>
@@ -92,21 +107,18 @@ import DailyFeesChart from "./DailyFeesChart"
 import SessionFeesChart from "./SessionFeesChart"
 import WeeklyCalendar from "./WeeklyCalendar"
 
-// Sidebar width constant
 const DRAWER_WIDTH = 250
 
 function Dashboard() {
-  const [sidebarOpen, setSidebarOpen] = useState(true)
+  const [mobileOpen, setMobileOpen] = useState(false)
 
-  // Toggle sidebar visibility
-  const handleSidebarToggle = () => {
-    setSidebarOpen(!sidebarOpen)
+  const handleDrawerToggle = () => {
+    setMobileOpen(!mobileOpen)
   }
 
   return (
     <Box sx={{ display: "flex", width: "100%" }}>
-      {/* Sidebar Navigation */}
-      <Sidebar open={sidebarOpen} drawerWidth={DRAWER_WIDTH} />
+      <Sidebar mobileOpen={mobileOpen} handleDrawerToggle={handleDrawerToggle} drawerWidth={DRAWER_WIDTH} />
 
       {/* Main Content Area */}
       <Box
@@ -115,15 +127,18 @@ function Dashboard() {
           flexGrow: 1,
           minHeight: "100vh",
           backgroundColor: "#F9FAFB",
-          transition: "margin 0.3s ease-in-out",
-          marginLeft: sidebarOpen ? 0 : `-${DRAWER_WIDTH}px`,
+          width: { xs: "100%", md: `calc(100% - ${DRAWER_WIDTH}px)` },
+          ml: { xs: 0, md: 0 },
         }}
       >
-        {/* Header with search and user profile */}
-        <Header onMenuClick={handleSidebarToggle} />
+        <Header onMenuClick={handleDrawerToggle} />
 
         {/* Dashboard Content */}
-        <Box sx={{ p: 3 }}>
+        <Box
+          sx={{
+            p: { xs: 2, sm: 2.5, md: 3 },
+          }}
+        >
           {/* Statistics Cards Row */}
           <StatsCards />
 
@@ -131,35 +146,41 @@ function Dashboard() {
           <Box
             sx={{
               display: "flex",
-              gap: 3,
-              mb: 3,
+              gap: { xs: 2, md: 3 },
+              mb: { xs: 2, md: 3 },
               flexDirection: { xs: "column", lg: "row" },
             }}
           >
-            <Box sx={{ flex: 2 }}>
+            <Box sx={{ flex: { lg: 2 }, width: "100%" }}>
               <FinancialPerformanceChart />
             </Box>
-            <Box sx={{ flex: 1 }}>
+            <Box sx={{ flex: { lg: 1 }, width: "100%" }}>
               <UserDistributionChart />
             </Box>
           </Box>
 
           {/* Charts Row 2: Class Performance */}
-          <ClassPerformanceChart />
+          <Box sx={{ mb: { xs: 2, md: 3 } }}>
+            <ClassPerformanceChart />
+          </Box>
 
-          <LearnerSuccessAnalytics />
+          <Box sx={{ mb: { xs: 2, md: 3 } }}>
+            <LearnerSuccessAnalytics />
+          </Box>
 
-          <FinancialAnalytics />
+          <Box sx={{ mb: { xs: 2, md: 3 } }}>
+            <FinancialAnalytics />
+          </Box>
 
-          <Box sx={{ mb: 3 }}>
+          <Box sx={{ mb: { xs: 2, md: 3 } }}>
             <DailyFeesChart />
           </Box>
 
-          <Box sx={{ mb: 3 }}>
+          <Box sx={{ mb: { xs: 2, md: 3 } }}>
             <SessionFeesChart />
           </Box>
 
-          <Box sx={{ mb: 3 }}>
+          <Box sx={{ mb: { xs: 2, md: 3 } }}>
             <WeeklyCalendar />
           </Box>
         </Box>

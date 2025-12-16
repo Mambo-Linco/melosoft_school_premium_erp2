@@ -1,116 +1,177 @@
-// import React from 'react';
-// import { 
-//     Box, 
-//     Drawer, 
-//     List, 
-//     ListItem, 
-//     ListItemButton, 
-//     ListItemIcon, 
-//     ListItemText, 
-//     Typography 
-// } from '@mui/material';
-// import DashboardIcon from '@mui/icons-material/Dashboard';
-// import PersonIcon from '@mui/icons-material/Person';
-// import SchoolIcon from '@mui/icons-material/School';
-// import AttachMoneyIcon from '@mui/icons-material/AttachMoney';
-// import CurrencyExchangeIcon from '@mui/icons-material/CurrencyExchange';
-// import AccountBalanceIcon from '@mui/icons-material/AccountBalance';
-// import MenuBookIcon from '@mui/icons-material/MenuBook';
-// import AccountBalanceWalletIcon from '@mui/icons-material/AccountBalanceWallet';
-// import DescriptionIcon from '@mui/icons-material/Description';
-// import CheckroomIcon from '@mui/icons-material/Checkroom';
-// import HotelIcon from '@mui/icons-material/Hotel';
-// import AccessTimeIcon from '@mui/icons-material/AccessTime';
-// import DirectionsBusIcon from '@mui/icons-material/DirectionsBus';
-// import LocalHospitalIcon from '@mui/icons-material/LocalHospital';
-// import AssignmentIcon from '@mui/icons-material/Assignment';
-// import SportsIcon from '@mui/icons-material/Sports';
+// "use client"
 
-// const DRAWER_WIDTH = 250;
+// import Drawer from "@mui/material/Drawer"
+// import List from "@mui/material/List"
+// import ListItem from "@mui/material/ListItem"
+// import ListItemButton from "@mui/material/ListItemButton"
+// import ListItemIcon from "@mui/material/ListItemIcon"
+// import ListItemText from "@mui/material/ListItemText"
+// import Box from "@mui/material/Box"
+// import Typography from "@mui/material/Typography"
+// import Divider from "@mui/material/Divider"
+// import DashboardIcon from "@mui/icons-material/Dashboard"
+// import PersonIcon from "@mui/icons-material/Person"
+// import MenuBookIcon from "@mui/icons-material/MenuBook"
+// import PaymentIcon from "@mui/icons-material/Payment"
+// import AttachMoneyIcon from "@mui/icons-material/AttachMoney"
+// import AccountBalanceIcon from "@mui/icons-material/AccountBalance"
+// import AccountBalanceWalletIcon from "@mui/icons-material/AccountBalanceWallet"
+// import SyncAltIcon from "@mui/icons-material/SyncAlt"
+// import BookIcon from "@mui/icons-material/Book"
+// import CheckroomIcon from "@mui/icons-material/Checkroom"
+// import HotelIcon from "@mui/icons-material/Hotel"
+// import AccessTimeIcon from "@mui/icons-material/AccessTime"
+// import DirectionsBusIcon from "@mui/icons-material/DirectionsBus"
+// import LocalHospitalIcon from "@mui/icons-material/LocalHospital"
+// import AssignmentIcon from "@mui/icons-material/Assignment"
+// import SportsIcon from "@mui/icons-material/Sports"
 
-// function Sidebar() 
-// {
-//     // Sidebar menu items with icons
-//     const menuItems = [
-//         { text: 'Dashboard', icon: <DashboardIcon />, active: true },
-//         { text: 'Learner Information', icon: <PersonIcon />, active: false },
-//         { text: 'Academics', icon: <SchoolIcon />, active: false },
-//         { text: 'Billing Management', icon: <AttachMoneyIcon />, active: false },
-//         { text: 'Multi-Currency', icon: <CurrencyExchangeIcon />, active: false },
-//         { text: 'General Ledger', icon: <AccountBalanceIcon />, active: false },
-//         { text: 'Cash Book', icon: <MenuBookIcon />, active: false },
-//         { text: 'Bank Reconciliation', icon: <AccountBalanceWalletIcon />, active: false },
-//         { text: 'Journal', icon: <DescriptionIcon />, active: false },
-//         { text: 'Uniforms', icon: <CheckroomIcon />, active: false },
-//         { text: 'Dormitory', icon: <HotelIcon />, active: false },
-//         { text: 'Attendance', icon: <AccessTimeIcon />, active: false },
-//         { text: 'Transport', icon: <DirectionsBusIcon />, active: false },
-//         { text: 'Medical', icon: <LocalHospitalIcon />, active: false },
-//         { text: 'Homework', icon: <AssignmentIcon />, active: false },
-//         { text: 'Sport', icon: <SportsIcon />, active: false }
-//     ];
+// // Menu items configuration
+// const MENU_ITEMS = [
+//   { text: "Dashboard", icon: DashboardIcon, active: true },
+//   { text: "Learner Information", icon: PersonIcon },
+//   { text: "Academics", icon: MenuBookIcon },
+//   { text: "Billing Management", icon: PaymentIcon },
+//   { text: "Multi-Currency", icon: AttachMoneyIcon },
+//   { text: "General Ledger", icon: AccountBalanceIcon },
+//   { text: "Cash Book", icon: AccountBalanceWalletIcon },
+//   { text: "Bank Reconciliation", icon: SyncAltIcon },
+//   { text: "Journal", icon: BookIcon },
+//   { text: "Uniforms", icon: CheckroomIcon },
+//   { text: "Dormitory", icon: HotelIcon },
+//   { text: "Attendance", icon: AccessTimeIcon },
+//   { text: "Transport", icon: DirectionsBusIcon },
+//   { text: "Medical", icon: LocalHospitalIcon },
+//   { text: "Homework", icon: AssignmentIcon },
+//   { text: "Sport", icon: SportsIcon },
+// ]
 
-//     return (
-//         <Drawer
-//             variant="permanent"
-//             sx={{
-//                 width: DRAWER_WIDTH,
-//                 flexShrink: 0,
-//                 '& .MuiDrawer-paper': {
-//                     width: DRAWER_WIDTH,
-//                     boxSizing: 'border-box',
-//                     bgcolor: '#ffffff',
-//                     borderRight: '1px solid #e0e0e0'
-//                 }
-//             }}
+// function Sidebar({ mobileOpen, handleDrawerToggle, drawerWidth }) {
+//   const drawerContent = (
+//     <Box>
+//       {/* School Logo and Name */}
+//       <Box
+//         sx={{
+//           p: { xs: 2, md: 3 },
+//           backgroundColor: "#10B981", // Green background
+//         }}
+//       >
+//         <Typography
+//           variant="h6"
+//           sx={{
+//             fontWeight: 700,
+//             color: "#FFFFFF", // White text
+//             mb: 0.5,
+//             fontSize: { xs: "1.1rem", md: "1.25rem" },
+//           }}
 //         >
-//             {/* School Branding */}
-//             <Box sx={{ p: 3, borderBottom: '1px solid #e0e0e0' }}>
-//                 <Typography variant="h6" sx={{ fontWeight: 700, color: '#1a1a1a' }}>
-//                     Melsoft School
-//                 </Typography>
-//                 <Typography variant="body2" sx={{ color: '#666', mt: 0.5 }}>
-//                     Premium
-//                 </Typography>
-//             </Box>
+//           Melsoft School
+//         </Typography>
+//         <Typography
+//           variant="body2"
+//           sx={{
+//             color: "#b5d8c3ff", // Light green text
+//             fontWeight: 700,
+//           }}
+//         >
+//           Premium
+//         </Typography>
+//       </Box>
 
-//             {/* Navigation Menu */}
-//             <List sx={{ pt: 2 }}>
-//                 {menuItems.map((item, index) => (
-//                     <ListItem key={index} disablePadding sx={{ mb: 0.5 }}>
-//                         <ListItemButton
-//                             sx={{
-//                                 mx: 1,
-//                                 borderRadius: 1,
-//                                 bgcolor: item.active ? '#e3f2fd' : 'transparent',
-//                                 '&:hover': {
-//                                     bgcolor: item.active ? '#e3f2fd' : '#f5f5f5'
-//                                 }
-//                             }}
-//                         >
-//                             <ListItemIcon sx={{ 
-//                                 minWidth: 40, 
-//                                 color: item.active ? '#1976d2' : '#757575' 
-//                             }}>
-//                                 {item.icon}
-//                             </ListItemIcon>
-//                             <ListItemText 
-//                                 primary={item.text}
-//                                 primaryTypographyProps={{
-//                                     fontSize: '0.9rem',
-//                                     fontWeight: item.active ? 600 : 400,
-//                                     color: item.active ? '#1976d2' : '#333'
-//                                 }}
-//                             />
-//                         </ListItemButton>
-//                     </ListItem>
-//                 ))}
-//             </List>
-//         </Drawer>
-//     );
+//       <Divider sx={{ borderColor: "#059669" }} />
+
+//       {/* Navigation Menu */}
+//       <List sx={{ px: 2, py: 1 }}>
+//         {MENU_ITEMS.map((item, index) => (
+//           <ListItem key={index} disablePadding sx={{ mb: 0.5 }}>
+//             <ListItemButton
+//               sx={{
+//                 borderRadius: 2,
+//                 backgroundColor: item.active ? "#D1FAE5" : "transparent", // Light green for active
+//                 "&:hover": {
+//                   backgroundColor: item.active ? "#A7F3D0" : "#F0FDF4", // Green hover states
+//                 },
+//                 py: 1.5,
+//               }}
+//               onClick={() => {
+//                 if (mobileOpen && window.innerWidth < 900) {
+//                   handleDrawerToggle()
+//                 }
+//               }}
+//             >
+//               <ListItemIcon
+//                 sx={{
+//                   minWidth: 40,
+//                   color: item.active ? "#059669" : "#6B7280", // Green for active icons
+//                 }}
+//               >
+//                 <item.icon fontSize="small" />
+//               </ListItemIcon>
+//               <ListItemText
+//                 primary={item.text}
+//                 primaryTypographyProps={{
+//                   fontSize: "0.875rem",
+//                   fontWeight: item.active ? 600 : 400,
+//                   color: item.active ? "#059669" : "#374151", // Green for active text
+//                 }}
+//               />
+//             </ListItemButton>
+//           </ListItem>
+//         ))}
+//       </List>
+//     </Box>
+//   )
+
+//   return (
+//     <Box
+//       component="nav"
+//       sx={{
+//         width: { md: drawerWidth },
+//         flexShrink: { md: 0 },
+//       }}
+//     >
+//       <Drawer
+//         variant="temporary"
+//         open={mobileOpen}
+//         onClose={handleDrawerToggle}
+//         ModalProps={{
+//           keepMounted: true,
+//         }}
+//         sx={{
+//           display: { xs: "block", md: "none" },
+//           "& .MuiDrawer-paper": {
+//             width: drawerWidth,
+//             boxSizing: "border-box",
+//             backgroundColor: "#FFFFFF",
+//             borderRight: "2px solid #10B981", // Green border
+//           },
+//         }}
+//       >
+//         {drawerContent}
+//       </Drawer>
+
+//       <Drawer
+//         variant="permanent"
+//         sx={{
+//           display: { xs: "none", md: "block" },
+//           "& .MuiDrawer-paper": {
+//             width: drawerWidth,
+//             boxSizing: "border-box",
+//             backgroundColor: "#FFFFFF",
+//             borderRight: "2px solid #10B981", // Green border
+//           },
+//         }}
+//         open
+//       >
+//         {drawerContent}
+//       </Drawer>
+//     </Box>
+//   )
 // }
 
-// export default Sidebar;
+// export default Sidebar
+"use client"
+
 import Drawer from "@mui/material/Drawer"
 import List from "@mui/material/List"
 import ListItem from "@mui/material/ListItem"
@@ -157,41 +218,42 @@ const MENU_ITEMS = [
   { text: "Sport", icon: SportsIcon },
 ]
 
-function Sidebar({ open, drawerWidth }) {
-  return (
-    <Drawer
-      variant="persistent"
-      anchor="left"
-      open={open}
+function Sidebar({ mobileOpen, handleDrawerToggle, drawerWidth }) {
+  const drawerContent = (
+    <Box
       sx={{
-        width: drawerWidth,
-        flexShrink: 0,
-        "& .MuiDrawer-paper": {
-          width: drawerWidth,
-          boxSizing: "border-box",
-          backgroundColor: "#FFFFFF",
-          borderRight: "1px solid #E5E7EB",
-        },
+        backgroundColor: "#10B981",
+        height: "100%",
       }}
     >
       {/* School Logo and Name */}
-      <Box sx={{ p: 3 }}>
+      <Box
+        sx={{
+          p: { xs: 2, md: 3 },
+        }}
+      >
         <Typography
           variant="h6"
           sx={{
             fontWeight: 700,
-            color: "#1F2937",
+            color: "#FFFFFF",
             mb: 0.5,
+            fontSize: { xs: "1.1rem", md: "1.25rem" },
           }}
         >
           Melsoft School
         </Typography>
-        <Typography variant="body2" sx={{ color: "#6B7280" }}>
+        <Typography
+          variant="body2"
+          sx={{
+            color: "#FFFFFF",
+          }}
+        >
           Premium
         </Typography>
       </Box>
 
-      <Divider />
+      <Divider sx={{ borderColor: "rgba(255, 255, 255, 0.2)" }} />
 
       {/* Navigation Menu */}
       <List sx={{ px: 2, py: 1 }}>
@@ -200,17 +262,28 @@ function Sidebar({ open, drawerWidth }) {
             <ListItemButton
               sx={{
                 borderRadius: 2,
-                backgroundColor: item.active ? "#EFF6FF" : "transparent",
+                backgroundColor: "transparent",
                 "&:hover": {
-                  backgroundColor: item.active ? "#DBEAFE" : "#F3F4F6",
+                  backgroundColor: "rgba(0, 0, 0, 0.2)",
+                  "& .MuiListItemIcon-root": {
+                    color: "#FF6B35",
+                  },
+                  "& .MuiListItemText-primary": {
+                    color: "#FF6B35",
+                  },
                 },
                 py: 1.5,
+              }}
+              onClick={() => {
+                if (mobileOpen && window.innerWidth < 900) {
+                  handleDrawerToggle()
+                }
               }}
             >
               <ListItemIcon
                 sx={{
                   minWidth: 40,
-                  color: item.active ? "#2563EB" : "#6B7280",
+                  color: "#FFFFFF",
                 }}
               >
                 <item.icon fontSize="small" />
@@ -220,14 +293,60 @@ function Sidebar({ open, drawerWidth }) {
                 primaryTypographyProps={{
                   fontSize: "0.875rem",
                   fontWeight: item.active ? 600 : 400,
-                  color: item.active ? "#2563EB" : "#374151",
+                  color: "#FFFFFF",
                 }}
               />
             </ListItemButton>
           </ListItem>
         ))}
       </List>
-    </Drawer>
+    </Box>
+  )
+
+  return (
+    <Box
+      component="nav"
+      sx={{
+        width: { md: drawerWidth },
+        flexShrink: { md: 0 },
+      }}
+    >
+      <Drawer
+        variant="temporary"
+        open={mobileOpen}
+        onClose={handleDrawerToggle}
+        ModalProps={{
+          keepMounted: true,
+        }}
+        sx={{
+          display: { xs: "block", md: "none" },
+          "& .MuiDrawer-paper": {
+            width: drawerWidth,
+            boxSizing: "border-box",
+            backgroundColor: "#10B981",
+            borderRight: "2px solid #059669",
+          },
+        }}
+      >
+        {drawerContent}
+      </Drawer>
+
+      <Drawer
+        variant="permanent"
+        sx={{
+          display: { xs: "none", md: "block" },
+          "& .MuiDrawer-paper": {
+            width: drawerWidth,
+            boxSizing: "border-box",
+            backgroundColor: "#10B981",
+            borderRight: "2px solid #059669",
+          },
+        }}
+        open
+      >
+        {drawerContent}
+      </Drawer>
+    </Box>
   )
 }
 

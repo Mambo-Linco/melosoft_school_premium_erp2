@@ -8,20 +8,47 @@
 // import Avatar from "@mui/material/Avatar"
 // import Box from "@mui/material/Box"
 // import Typography from "@mui/material/Typography"
+// import Menu from "@mui/material/Menu"
+// import MenuItem from "@mui/material/MenuItem"
 // import SearchIcon from "@mui/icons-material/Search"
 // import CalendarTodayIcon from "@mui/icons-material/CalendarToday"
 // import ViewModuleIcon from "@mui/icons-material/ViewModule"
 // import NotificationsIcon from "@mui/icons-material/Notifications"
 // import KeyboardArrowDownIcon from "@mui/icons-material/KeyboardArrowDown"
+// import LogoutIcon from "@mui/icons-material/Logout"
+// import MenuIcon from "@mui/icons-material/Menu"
 // import { useNavigate } from "react-router-dom"
 // import { useMessages } from "../context/MessageContext"
+// import { useState } from "react"
 
 // function Header({ onMenuClick }) {
 //   const navigate = useNavigate()
 //   const { unreadCount } = useMessages()
+//   const [anchorEl, setAnchorEl] = useState(null)
+//   const openMenu = Boolean(anchorEl)
 
 //   const handleNotificationClick = () => {
 //     navigate("/chat")
+//   }
+
+//   const handleUserMenuClick = (event) => {
+//     setAnchorEl(event.currentTarget)
+//   }
+
+//   const handleUserMenuClose = () => {
+//     setAnchorEl(null)
+//   }
+
+//   const handleLogout = () => {
+//     // Clear authentication from localStorage
+//     localStorage.removeItem("isAuthenticated")
+//     localStorage.removeItem("userEmail")
+
+//     // Close menu
+//     handleUserMenuClose()
+
+//     // Redirect to login page
+//     navigate("/login")
 //   }
 
 //   return (
@@ -33,7 +60,28 @@
 //         borderBottom: "1px solid #E5E7EB",
 //       }}
 //     >
-//       <Toolbar sx={{ justifyContent: "space-between", py: 1 }}>
+//       <Toolbar
+//         sx={{
+//           justifyContent: "space-between",
+//           py: { xs: 0.5, md: 1 },
+//           px: { xs: 1, sm: 2 },
+//           minHeight: { xs: 56, sm: 64 },
+//         }}
+//       >
+//         <IconButton
+//           color="inherit"
+//           aria-label="open drawer"
+//           edge="start"
+//           onClick={onMenuClick}
+//           sx={{
+//             mr: 2,
+//             display: { md: "none" },
+//             color: "#6B7280",
+//           }}
+//         >
+//           <MenuIcon />
+//         </IconButton>
+
 //         {/* Search Bar */}
 //         <Box
 //           sx={{
@@ -41,33 +89,34 @@
 //             alignItems: "center",
 //             backgroundColor: "#F9FAFB",
 //             borderRadius: 2,
-//             px: 2,
-//             py: 1,
+//             px: { xs: 1.5, sm: 2 },
+//             py: { xs: 0.75, sm: 1 },
 //             width: "100%",
-//             maxWidth: 400,
+//             maxWidth: { xs: 200, sm: 300, md: 400 },
 //           }}
 //         >
-//           <SearchIcon sx={{ color: "#9CA3AF", mr: 1 }} />
+//           <SearchIcon sx={{ color: "#9CA3AF", mr: { xs: 0.5, sm: 1 } }} />
 //           <InputBase
 //             placeholder="Search modules, students..."
 //             sx={{
 //               flex: 1,
 //               color: "#6B7280",
-//               fontSize: "0.875rem",
+//               fontSize: { xs: "0.75rem", sm: "0.875rem" },
+//               "& input::placeholder": {
+//                 fontSize: { xs: "0.7rem", sm: "0.875rem" },
+//               },
 //             }}
 //           />
 //         </Box>
 
 //         {/* Right Side Icons and User Profile */}
-//         <Box sx={{ display: "flex", alignItems: "center", gap: 2 }}>
-//           {/* Calendar Icon */}
-//           <IconButton size="small">
-//             <CalendarTodayIcon sx={{ color: "#6B7280" }} />
+//         <Box sx={{ display: "flex", alignItems: "center", gap: { xs: 0.5, sm: 1, md: 2 } }}>
+//           <IconButton size="small" sx={{ display: { xs: "none", sm: "inline-flex" } }}>
+//             <CalendarTodayIcon sx={{ color: "#6B7280", fontSize: { sm: 20, md: 24 } }} />
 //           </IconButton>
 
-//           {/* Grid View Icon */}
-//           <IconButton size="small">
-//             <ViewModuleIcon sx={{ color: "#6B7280" }} />
+//           <IconButton size="small" sx={{ display: { xs: "none", sm: "inline-flex" } }}>
+//             <ViewModuleIcon sx={{ color: "#6B7280", fontSize: { sm: 20, md: 24 } }} />
 //           </IconButton>
 
 //           {/* Notifications with Badge */}
@@ -87,12 +136,12 @@
 //               sx={{
 //                 "& .MuiBadge-badge": {
 //                   fontSize: "0.625rem",
-//                   height: 18,
-//                   minWidth: 18,
+//                   height: { xs: 16, sm: 18 },
+//                   minWidth: { xs: 16, sm: 18 },
 //                 },
 //               }}
 //             >
-//               <NotificationsIcon sx={{ color: "#6B7280" }} />
+//               <NotificationsIcon sx={{ color: "#6B7280", fontSize: { xs: 20, md: 24 } }} />
 //             </Badge>
 //           </IconButton>
 
@@ -101,31 +150,61 @@
 //             sx={{
 //               display: "flex",
 //               alignItems: "center",
-//               gap: 1.5,
+//               gap: { xs: 0.5, sm: 1, md: 1.5 },
 //               cursor: "pointer",
 //               "&:hover": {
 //                 opacity: 0.8,
 //               },
 //             }}
+//             onClick={handleUserMenuClick}
 //           >
-//             <Avatar src="https://i.pravatar.cc/150?img=12" sx={{ width: 40, height: 40 }} />
-//             <Box>
+//             <Avatar
+//               src="https://i.pravatar.cc/150?img=12"
+//               sx={{ width: { xs: 32, sm: 36, md: 40 }, height: { xs: 32, sm: 36, md: 40 } }}
+//             />
+//             <Box sx={{ display: { xs: "none", sm: "block" } }}>
 //               <Typography
 //                 variant="body2"
 //                 sx={{
 //                   fontWeight: 600,
 //                   color: "#1F2937",
 //                   lineHeight: 1.2,
+//                   fontSize: { sm: "0.8rem", md: "0.875rem" },
 //                 }}
 //               >
 //                 Admin User
 //               </Typography>
-//               <Typography variant="caption" sx={{ color: "#6B7280" }}>
-//                 Lincoln
+//               <Typography
+//                 variant="caption"
+//                 sx={{
+//                   color: "#6B7280",
+//                   fontSize: { sm: "0.7rem", md: "0.75rem" },
+//                 }}
+//               >
+//                 Administrator
 //               </Typography>
 //             </Box>
-//             <KeyboardArrowDownIcon sx={{ color: "#6B7280" }} />
+//             <KeyboardArrowDownIcon sx={{ color: "#6B7280", fontSize: { xs: 18, md: 20 } }} />
 //           </Box>
+
+//           <Menu
+//             anchorEl={anchorEl}
+//             open={openMenu}
+//             onClose={handleUserMenuClose}
+//             transformOrigin={{ horizontal: "right", vertical: "top" }}
+//             anchorOrigin={{ horizontal: "right", vertical: "bottom" }}
+//             PaperProps={{
+//               sx: {
+//                 mt: 1,
+//                 minWidth: 200,
+//               },
+//             }}
+//           >
+//             <MenuItem onClick={handleLogout}>
+//               <LogoutIcon sx={{ mr: 1, fontSize: 20 }} />
+//               Logout
+//             </MenuItem>
+//           </Menu>
 //         </Box>
 //       </Toolbar>
 //     </AppBar>
@@ -151,6 +230,7 @@ import ViewModuleIcon from "@mui/icons-material/ViewModule"
 import NotificationsIcon from "@mui/icons-material/Notifications"
 import KeyboardArrowDownIcon from "@mui/icons-material/KeyboardArrowDown"
 import LogoutIcon from "@mui/icons-material/Logout"
+import MenuIcon from "@mui/icons-material/Menu"
 import { useNavigate } from "react-router-dom"
 import { useMessages } from "../context/MessageContext"
 import { useState } from "react"
@@ -190,45 +270,69 @@ function Header({ onMenuClick }) {
       position="sticky"
       elevation={0}
       sx={{
-        backgroundColor: "#FFFFFF",
-        borderBottom: "1px solid #E5E7EB",
+        backgroundColor: "#10B981", // Green background
+        borderBottom: "2px solid #059669", // Darker green border
       }}
     >
-      <Toolbar sx={{ justifyContent: "space-between", py: 1 }}>
+      <Toolbar
+        sx={{
+          justifyContent: "space-between",
+          py: { xs: 0.5, md: 1 },
+          px: { xs: 1, sm: 2 },
+          minHeight: { xs: 56, sm: 64 },
+        }}
+      >
+        <IconButton
+          color="inherit"
+          aria-label="open drawer"
+          edge="start"
+          onClick={onMenuClick}
+          sx={{
+            mr: 2,
+            display: { md: "none" },
+            color: "#FFFFFF", // White icon
+          }}
+        >
+          <MenuIcon />
+        </IconButton>
+
         {/* Search Bar */}
         <Box
           sx={{
             display: "flex",
             alignItems: "center",
-            backgroundColor: "#F9FAFB",
+            backgroundColor: "#059669", // Darker green for contrast
             borderRadius: 2,
-            px: 2,
-            py: 1,
+            px: { xs: 1.5, sm: 2 },
+            py: { xs: 0.75, sm: 1 },
             width: "100%",
-            maxWidth: 400,
+            maxWidth: { xs: 200, sm: 300, md: 400 },
           }}
         >
-          <SearchIcon sx={{ color: "#9CA3AF", mr: 1 }} />
+          <SearchIcon sx={{ color: "#FFFFFF", mr: { xs: 0.5, sm: 1 } }} />
           <InputBase
             placeholder="Search modules, students..."
             sx={{
               flex: 1,
-              color: "#6B7280",
-              fontSize: "0.875rem",
+              color: "#FFFFFF", // White text
+              fontSize: { xs: "0.75rem", sm: "0.875rem" },
+              "& input::placeholder": {
+                fontSize: { xs: "0.7rem", sm: "0.875rem" },
+                color: "#D1FAE5", // Light green placeholder
+                opacity: 0.8,
+              },
             }}
           />
         </Box>
 
         {/* Right Side Icons and User Profile */}
-        <Box sx={{ display: "flex", alignItems: "center", gap: 2 }}>
-          {/* Calendar Icon */}
-          <IconButton size="small">
-            <CalendarTodayIcon sx={{ color: "#6B7280" }} />
+        <Box sx={{ display: "flex", alignItems: "center", gap: { xs: 0.5, sm: 1, md: 2 } }}>
+          <IconButton size="small" sx={{ display: { xs: "none", sm: "inline-flex" } }}>
+            <CalendarTodayIcon sx={{ color: "#FFFFFF", fontSize: { sm: 20, md: 24 } }} />
           </IconButton>
 
-          {/* Grid View Icon */}
-          <IconButton size="small">
-            <ViewModuleIcon sx={{ color: "#6B7280" }} />
+          <IconButton size="small" sx={{ display: { xs: "none", sm: "inline-flex" } }}>
+            <ViewModuleIcon sx={{ color: "#FFFFFF", fontSize: { sm: 20, md: 24 } }} />
           </IconButton>
 
           {/* Notifications with Badge */}
@@ -238,7 +342,7 @@ function Header({ onMenuClick }) {
             sx={{
               cursor: "pointer",
               "&:hover": {
-                backgroundColor: "rgba(0, 0, 0, 0.04)",
+                backgroundColor: "rgba(255, 255, 255, 0.1)", // Light white hover
               },
             }}
           >
@@ -248,12 +352,12 @@ function Header({ onMenuClick }) {
               sx={{
                 "& .MuiBadge-badge": {
                   fontSize: "0.625rem",
-                  height: 18,
-                  minWidth: 18,
+                  height: { xs: 16, sm: 18 },
+                  minWidth: { xs: 16, sm: 18 },
                 },
               }}
             >
-              <NotificationsIcon sx={{ color: "#6B7280" }} />
+              <NotificationsIcon sx={{ color: "#FFFFFF", fontSize: { xs: 20, md: 24 } }} />
             </Badge>
           </IconButton>
 
@@ -262,31 +366,41 @@ function Header({ onMenuClick }) {
             sx={{
               display: "flex",
               alignItems: "center",
-              gap: 1.5,
+              gap: { xs: 0.5, sm: 1, md: 1.5 },
               cursor: "pointer",
               "&:hover": {
-                opacity: 0.8,
+                opacity: 0.9,
               },
             }}
             onClick={handleUserMenuClick}
           >
-            <Avatar src="https://i.pravatar.cc/150?img=12" sx={{ width: 40, height: 40 }} />
-            <Box>
+            <Avatar
+              src="https://i.pravatar.cc/150?img=12"
+              sx={{ width: { xs: 32, sm: 36, md: 40 }, height: { xs: 32, sm: 36, md: 40 } }}
+            />
+            <Box sx={{ display: { xs: "none", sm: "block" } }}>
               <Typography
                 variant="body2"
                 sx={{
                   fontWeight: 600,
-                  color: "#1F2937",
+                  color: "#FFFFFF", // White text
                   lineHeight: 1.2,
+                  fontSize: { sm: "0.8rem", md: "0.875rem" },
                 }}
               >
                 Admin User
               </Typography>
-              <Typography variant="caption" sx={{ color: "#6B7280" }}>
-                Administrator
+              <Typography
+                variant="caption"
+                sx={{
+                  color: "#D1FAE5", // Light green text
+                  fontSize: { sm: "0.7rem", md: "0.75rem" },
+                }}
+              >
+                LINCOLN CHATIKOBO
               </Typography>
             </Box>
-            <KeyboardArrowDownIcon sx={{ color: "#6B7280" }} />
+            <KeyboardArrowDownIcon sx={{ color: "#FFFFFF", fontSize: { xs: 18, md: 20 } }} />
           </Box>
 
           <Menu

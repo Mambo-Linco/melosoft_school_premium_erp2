@@ -7,10 +7,10 @@ function UserDistributionChart()
     // Dummy data for user distribution
     const userData = [
         { name: 'Parents', value: 1575, color: '#ff9800' },
-        { name: 'Teachers', value: 120, color: '#4caf50' },
+        // { name: 'Teachers', value: 120, color: '#4caf50' },
         { name: 'Staff', value: 85, color: '#ffc107' },
         { name: 'Admin', value: 45, color: '#2196f3' },
-        { name: 'Supervisors', value: 25, color: '#9c27b0' }
+        { name: 'Super Admin', value: 25, color: '#9c27b0' }
     ];
 
     // Custom legend renderer

@@ -182,7 +182,7 @@ const STATS_DATA = [
   },
   {
     title: "Total Learners",
-    value: "1,850",
+    value: "1,575",
     subtitle: "Active students enrolled",
     icon: PeopleIcon,
     iconBg: "#FED7AA",
