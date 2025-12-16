@@ -295,6 +295,19 @@ function Header({ onMenuClick }) {
         >
           <MenuIcon />
         </IconButton>
+        <Box sx={{ display: { xs: "none", sm: "block" } }}>
+          <Typography
+            variant="body2"
+            sx={{
+              fontWeight: "bold",
+              color: "#FFFFFF", // White text
+              lineHeight: 1.2,
+              fontSize: { sm: "1.8rem", md: "1.1rem" },
+              }}
+          >
+            Melsoft School Premium ERP
+          </Typography>
+        </Box>
 
         {/* Search Bar */}
         <Box
