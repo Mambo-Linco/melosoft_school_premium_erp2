@@ -58,7 +58,7 @@ function Login() {
         padding: 2,
       }}
     >
-      <Box
+      {/* <Box
         sx={{
           position: "absolute",
           left: "10%",
@@ -94,7 +94,7 @@ function Login() {
           alt="Decorative buildings"
           style={{ width: "100%", height: "100%", objectFit: "contain" }}
         />
-      </Box>
+      </Box> */}
 
       <Card
         sx={{
@@ -131,7 +131,11 @@ function Login() {
                 fontSize: "18px",
               }}
             >
-              MS
+              <img
+                    src="s-favican.png" // Updated URL
+                    alt="Decorative illustration"
+                    style={{ width: "100%", height: "100%", objectFit: "contain" }}
+                />
             </Box>
             <Typography
               variant="h5"
@@ -147,7 +151,7 @@ function Login() {
             </Typography>
           </Box>
           <IconButton sx={{ color: "#FFFFFF" }}>
-            <SearchIcon />
+            {/* <SearchIcon /> */}
           </IconButton>
         </Box>
 
