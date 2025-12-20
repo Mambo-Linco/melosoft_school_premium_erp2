@@ -499,19 +499,19 @@ function Sidebar({ mobileOpen, handleDrawerToggle, drawerWidth }) {
       >
         <Box
           sx={{
-            width: { xs: 20, sm: 30 },
-            height: { xs: 20, sm: 30 },
+            // width: { xs: 20, sm: 30 },
+            // height: { xs: 20, sm: 30 },
             borderRadius: "50%",
-            background: "#FFFFFF",
-            display: "flex",
+            background: "#10B981",
+            // display: "flex",
             alignItems: "center",
             justifyContent: "center",
             fontWeight: "bold",
             color: "#10B981",
-            fontSize: { xs: "10px", sm: "12px" },
+            // fontSize: { xs: "10px", sm: "12px" },
           }}
         >
-          <img src="s-favican.png" alt="School Logo" style={{ width: "100%", height: "100%", objectFit: "contain" }} />
+          {/* <img src="s-favican.png" alt="School Logo" style={{ width: "100%", height: "100%", objectFit: "contain" }} /> */}
         </Box>
         <Typography
           variant="h6"
