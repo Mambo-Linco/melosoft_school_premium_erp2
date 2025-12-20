@@ -183,7 +183,7 @@ const STATS_DATA = [
   {
     title: "Total Users",
     value: "1,730",
-    subtitle: "Active students enrolled",
+    subtitle: "Active Users",
     icon: PeopleIcon,
     iconBg: "#FED7AA",
     iconColor: "#F97316",
