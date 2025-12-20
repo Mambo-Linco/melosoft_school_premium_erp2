@@ -181,8 +181,8 @@ const STATS_DATA = [
     trend: null,
   },
   {
-    title: "Total Learners",
-    value: "1,575",
+    title: "Total Users",
+    value: "1,730",
     subtitle: "Active students enrolled",
     icon: PeopleIcon,
     iconBg: "#FED7AA",
